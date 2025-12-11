@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<title>Palace Real Estate Business HTML-5 Template | Property Detail</title>
+
+<!-- Stylesheets -->
+<link href="assets/css/bootstrap.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+<link href="assets/css/responsive.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+<link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+<link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+
+<!-- Responsive -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+<style>
+/* Neighborhood widget styles (kept) */
+.neighborhood-widget { background:#fff; padding:18px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+.neighborhood-widget h5 { margin-bottom:10px; font-weight:700; }
+.neigh-note { font-size:12px; color:#777; margin-top:8px; }
+.neigh-list { list-style:none; padding:0; margin:12px 0 0 0; }
+.neigh-list li { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #eee; align-items:center; }
+.neigh-list li:last-child { border-bottom:0; }
+.neigh-amenity { display:flex; gap:10px; align-items:center; }
+.neigh-amenity img { width:28px; height:28px; object-fit:cover; border-radius:6px; }
+.neigh-controls { display:flex; gap:8px; align-items:center; margin-top:10px; }
+.unit-toggle { display:flex; gap:6px; align-items:center; background:#fafafa; padding:6px; border-radius:6px; border:1px solid #eee; }
+.unit-toggle button { border:0; background:transparent; padding:6px 10px; cursor:pointer; }
+.unit-toggle button.active { background:#ff4747; color:#fff; border-radius:4px; }
+
+/* Comparison widget styles */
+.compare-widget { background: #ffffff; padding:18px; margin-top:18px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+.compare-widget h5 { margin:0 0 12px 0; font-weight:700; }
+.compare-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.compare-controls .btn { padding:8px 12px; font-size:14px; }
+.add-custom-form { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.add-custom-form input { padding:8px; border:1px solid #ddd; border-radius:6px; min-width:120px; }
+.compare-table-wrap { overflow:auto; margin-top:12px; border-top:1px solid #f0f0f0; padding-top:12px; }
+.compare-table { border-collapse:collapse; width:100%; min-width:640px; }
+.compare-table th, .compare-table td { border:1px solid #eee; padding:10px; text-align:center; vertical-align:middle; }
+.compare-table th { background:#fafafa; font-weight:700; }
+.property-col { min-width:160px; }
+.highlight-best { background: linear-gradient(90deg,#e6ffed,#f7fffb); font-weight:700; }
+.small-note { font-size:12px; color:#666; margin-top:8px; }
+
+/* mobile tweaks */
+@media (max-width:768px) {
+  .add-custom-form input { min-width:100%; }
+  .neigh-controls { flex-direction:column; align-items:flex-start; gap:6px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+	
+	<!-- Cursor -->
+	<div class="cursor"></div>
+	<div class="cursor-follower"></div>
+	<!-- Cursor End -->
+ 	
+	<!-- Preloader -->
+	<div class="preloader">
+		<div class="box"></div>
+	</div>
+	
+	<!-- Main Header -->
+	<header class="main-header">
+		<!-- Header Lower (unchanged) -->
+		<div class="header-lower">
+			<div class="auto-container">
+				<div class="inner-container">
+					<div class="d-flex justify-content-between align-items-center flex-wrap">
+						<div class="logo-box">
+							<div class="logo"><a href="index.html"><img src="assets/images/logo.svg" alt="" title=""></a></div>
+						</div>
+						<div class="nav-outer d-flex align-items-center flex-wrap">
+							<nav class="main-menu navbar-expand-md">
+								<div class="navbar-header">
+									<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+									</button>
+								</div>
+								<div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
+									<ul class="navigation clearfix">
+										<li><a href="index.html">Home</a></li>
+										<li><a href="about.html">About</a></li>
+										<li><a href="services.html">services</a></li>
+										<li class="dropdown"><a href="property.html">property</a></li>
+										<li><a href="blog.html">Blogs</a></li>
+										<li><a href="contact.html">Contact</a></li>
+									</ul>
+								</div>
+							</nav>
+						</div>
+						<div class="outer-box d-flex align-items-center flex-wrap">
+							<div class="header_button-box">
+								<a href="contact.html" class="theme-btn btn-style-one">
+									<span class="btn-wrap">
+										<span class="text-one">Get in Touch</span>
+										<span class="text-two">Get in Touch</span>
+									</span>
+								</a>
+							</div>
+							<div class="mobile-nav-toggler"><span class="icon flaticon-menu"></span></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+	
+	<!-- Page Title -->
+    <section class="page-title">
+		<div class="page-title_cloud" style="background-image:url(assets/images/icons/cloud.png)"></div>
+		<div class="page-title_cloud-two" style="background-image:url(assets/images/icons/cloud-1.png)"></div>
+		<div class="page-title_pattern" style="background-image:url(assets/images/background/pattern-3.png)"></div>
+		<div class="page-title_gradient"></div>
+        <div class="auto-container">
+			<h2>Property Detail 01</h2>
+			<ul class="bread-crumb clearfix">
+				<li><a href="index.html"><i class="fa-solid fa-house fa-fw"></i> Home</a></li>
+				<li>Property Detail</li>
+			</ul>
+        </div>
+    </section>
+	
+	<!-- Sidebar Page Container -->
+    <div class="sidebar-page-container">
+    	<div class="auto-container">
+        	<div class="row clearfix">
+				
+				<!-- Content Side -->
+                <div class="content-side col-lg-8 col-md-12 col-sm-12">
+					<!-- Property Detail -->
+					<div class="property-detail">
+						<div class="property-detail_inner">
+							<div class="property-detail_image">
+								<img src="assets/images/resource/news10.jpg" alt="" />
+							</div>
+							<div class="property-detail_content">
+								<ul class="property-detail_meta d-flex align-items-center flex-wrap">
+									<i>Featuerd</i>
+									<li><span class="icon fa-regular fa-user fa-fw"></span>20 Jan, 2024</li>
+									<li><span class="icon fa-regular fa-comment-dots fa-fw"></span>03 Comments</li>
+								</ul>
+								<h3 id="pageTitle" class="property-detail_heading">Best House for living with family member</h3>
+								<div id="pageLocation" class="property-detail_location"><i class="flaticon-maps-and-flags"></i>Pasadena 809b-2, Oklahoma</div>
+								<p id="pageDesc">Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa me. Aliquam  hendrerit urna  vitae mattis tellus ultrices.. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultric Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non our suscipit magna interdum eu. Curabitur pellentesque sit amet sapien.</p>
+								<p>Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam  hendrerit urna. Pellentesque sit amet sapien  mattis ligula consectetur, ultrices Maecenas</p>
+								<h4 class="property-detail_subheading">Properties Details</h4>
+								<div class="propert-info">
+									<div class="row clearfix">
+										<!-- Column -->
+										<div class="column col-lg-6 col-md-12 col-sm-12">
+											<ul class="propert-info_list">
+												<li>Property ID<span id="pageId">OP630</span></li>
+												<li>Home Area<span id="pageArea">100 sqft</span></li>
+												<li>Rooms<span id="pageRooms">08</span></li>
+												<li>Baths<span id="pageBaths">03</span></li>
+												<li>Year Built<span id="pageYear">2020</span></li>
+											</ul>
+										</div>
+										<!-- Column -->
+										<div class="column col-lg-6 col-md-12 col-sm-12">
+											<ul class="propert-info_list">
+												<li>Lot Area<span id="pageLot">200 m</span></li>
+												<li>Lot Destination<span id="pageLotDest">North-East</span></li>
+												<li>Beds<span id="pageBeds">04</span></li>
+												<li>Price<span id="pagePrice">$2M</span></li>
+												<li>Status<span id="pageStatus">For Sell</span></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+
+								<!-- === Interactive Comparison Table (NEW) === -->
+								<div class="compare-widget" id="compareWidget">
+									<h5>Interactive Comparison Table</h5>
+
+									<div class="compare-controls">
+										<button id="addCurrentBtn" class="btn btn-sm btn-primary">Add current property</button>
+										<button id="clearAllBtn" class="btn btn-sm btn-outline-secondary">Clear all</button>
+										<button id="exportCsvBtn" class="btn btn-sm btn-success">Export CSV</button>
+
+										<div style="margin-left:auto;">
+											<span class="small-note">Compare up to 6 properties. Best values highlighted.</span>
+										</div>
+									</div>
+
+									<!-- small form to add a custom property quickly -->
+									<form id="addCustomForm" class="add-custom-form" onsubmit="return false;">
+										<input id="customTitle" placeholder="Title (e.g., 'Dream Villa')" required>
+										<input id="customPrice" placeholder="Price (numeric, in USD)" inputmode="numeric">
+										<input id="customBeds" placeholder="Beds" inputmode="numeric">
+										<input id="customBaths" placeholder="Baths" inputmode="numeric">
+										<input id="customArea" placeholder="Area (sqft)" inputmode="numeric">
+										<input id="customLocation" placeholder="Location">
+										<button id="addCustomBtn" class="btn btn-sm btn-info">Add custom</button>
+									</form>
+
+									<div class="compare-table-wrap" id="compareTableWrap" style="display:none;">
+										<table class="compare-table" id="compareTable" role="table" aria-label="Property comparison table">
+											<thead>
+												<tr id="compareHeaderRow">
+													<th>Feature</th>
+													<!-- property columns appended here -->
+												</tr>
+											</thead>
+											<tbody id="compareBody">
+												<!-- Rows: Price, Beds, Baths, Area, Location, ID -->
+											</tbody>
+										</table>
+									</div>
+
+									<div id="compareEmptyNote" class="small-note" style="display:block; margin-top:10px;">
+										No properties added yet — add the current property or add a custom one to start comparison.
+									</div>
+								</div>
+								<!-- === End Comparison === -->
+
+								<h4 class="property-detail_subheading">Properties Gallery</h4>
+								<div class="carousel-box">
+									<div class="single-item_slider swiper-container">
+										<div class="swiper-wrapper">
+											<div class="swiper-slide">
+												<div class="image">
+													<img src="assets/images/resource/property8.jpg" alt="" />
+												</div>
+											</div>	
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+					
+				</div>
+				
+				<!-- Sidebar Side -->
+                <div class="sidebar-side col-lg-4 col-md-12 col-sm-12">
+                	<aside class="sidebar">
+						<div class="sidebar-inner">
+							<!-- About Widget (unchanged) -->
+							<div class="sidebar-widget about-widget">
+								<div class="widget-content">
+									<div class="author-image">
+										<img src="assets/images/resource/author9.JPG" alt="" />
+									</div>
+									<h5>Ellena M. Ricee</h5>
+									<div class="designation">UI/UX Instructor</div>
+									<div class="text">Lorem ipsum dolor sit amet consectetur adipiscing elit Ut massa mi. Aliquam in hendrerit Pellentesque.</div>
+									<div class="social-box">
+										<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+										<a href="#"><i class="fa-brands fa-twitter"></i></a>
+										<a href="#"><i class="fa-brands fa-youtube"></i></a>
+										<a href="#"><i class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+
+							<!-- Neighborhood widget kept (from earlier) -->
+							<div class="sidebar-widget">
+								<div class="widget-content">
+									<div class="neighborhood-widget" id="neighborhoodWidget">
+										<h5>Neighborhood Distance Checker</h5>
+										<div class="neigh-note">Demo distances (mocked) from the property — useful for previewing nearby points of interest.</div>
+
+										<div class="neigh-controls">
+											<button id="showDistancesBtn" class="btn btn-sm btn-primary">Show nearby distances</button>
+
+											<div style="margin-left:auto;" class="unit-toggle" aria-label="Unit toggle">
+												<span style="font-size:13px; color:#666; padding-left:6px;">Units:</span>
+												<button id="unitKm" class="active" title="Kilometres">km</button>
+												<button id="unitMiles" title="Miles">mi</button>
+											</div>
+										</div>
+
+										<ul class="neigh-list" id="neighList" style="display:none; margin-top:12px;">
+										</ul>
+
+										<div style="margin-top:10px; display:flex; gap:8px; align-items:center;">
+											<a id="mapSearchLink" class="theme-btn btn-style-two" href="#" target="_blank" style="text-decoration:none; padding:8px 10px;">
+												<span class="btn-wrap"><span class="text-one">Open neighborhood in Maps</span></span>
+											</a>
+											<span style="font-size:12px; color:#999; margin-left:6px;">(opens Google Maps search)</span>
+										</div>
+
+										<div class="neigh-note" style="margin-top:10px;">
+											<strong>Note:</strong> Distances are mocked for demo purposes (no API used).
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Categories (unchanged) -->
+							<div class="sidebar-widget category-widget">
+								<div class="widget-content">
+									<h5 class="sidebar-widget_title">Categories</h5>
+									<ul class="service-list">
+										<li><a>Buying <span>(03)</span></a></li>
+										<li><a>Neighborhoods <span>(04)</span></a></li>
+										<li><a>Trends <span>(02)</span></a></li>
+										<li><a>Renovation <span>(05)</span></a></li>
+										<li><a>Selling <span>(02)</span></a></li>
+									</ul>
+								</div>
+							</div>
+							
+						</div>
+					</aside>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+	
+	<!-- Main Footer (unchanged) -->
+	<footer class="main-footer">
+		<div class="main-footer_pattern" style="background-image: url(assets/images/background/footer-1.png)"></div>
+		<div class="widgets-section">
+			<div class="auto-container">
+				<div class="row clearfix">
+					<!-- footer content preserved -->
+					<div class="big-column col-lg-6 col-md-12 col-sm-12">
+						<div class="row clearfix">
+							<div class="footer_column col-lg-7 col-md-6 col-sm-12">
+								<div class="footer-widget">
+									<div class="footer-logo"><a href="index.html"><img src="assets/images/footer-logo.svg" alt="" title=""></a></div>
+									<div class="footer-text">Lorem ipsum dolor sit amet consecte adipiscing elit Ut et massa mi. Aliquam  hendrerit urna.</div>
+									<h5 class="footer-title">Contact Now!</h5>
+								</div>
+							</div>
+							<div class="footer_column col-lg-5 col-md-6 col-sm-12">
+								<div class="footer-widget links-widget">
+									<h5 class="footer-title">Our Company</h5>
+									<ul class="footer-list">
+										<li><a href="services.html">Our Services</a></li>
+										<li><a href="contact.html">Contact</a></li>
+										<li><a href="blog.html">Blogs</a></li>
+										<li><a href="about.html">About</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="big-column col-lg-6 col-md-12 col-sm-12">
+						<div class="row clearfix">
+							<div class="footer_column col-lg-6 col-md-6 col-sm-12">
+								<div class="footer-widget contact-widget">
+									<h5 class="footer-title">Contact Information</h5>
+									<ul class="footer-contact_list">
+										<li>
+											<span class="flaticon-pin"></span>
+											1426 StreetBend,7702, <br> California, USA
+										</li>
+										<li>
+											<span class="flaticon-telephone"></span>
+											<a href="contact.html">0000000000</a>
+										</li>
+										<li>
+											<span class="flaticon-mail-1"></span>
+											<a href="contact.html">support@palace.com</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>				
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<div class="auto-container">
+				<div class="d-flex justify-content-between align-items-center flex-wrap">
+					<div class="copyright">
+						<div class="col-md-12 text-center">
+							<div class="footer-logo" style="margin-bottom: -3px;">
+								<a href="https://www.fundsweb.in" target="_blank" rel="noopener noreferrer">
+									<img src="assets/images/Fundsweb1.png" alt="Fundsweb Logo" style="height: 30px;">
+								</a>
+							</div>
+							<div class="copyright">
+								<p style="color: white;">&copy; Powered by <a href="https://www.fundsweb.in" target="_blank" rel="noopener noreferrer" style="color: red;">Fundsweb</a>.in</p>
+							</div>
+						</div>
+					</div>
+					<div class="footer_socials">
+						<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+						<a href="#"><i class="fa-brands fa-twitter"></i></a>
+						<a href="#"><i class="fa-brands fa-youtube"></i></a>
+						<a href="#"><i class="fa-brands fa-instagram"></i></a>
+					</div>					
+				</div>
+			</div>
+		</div>		
+	</footer>
+	
+	<!-- Search Popup (unchanged) -->
+	<div class="search-popup">
+		<div class="color-layer"></div>
+		<button class="close-search"><span class="flaticon-close"></span></button>
+		<form method="post" action="blog.html">
+			<div class="form-group">
+				<input type="search" name="search-field" value="" placeholder="Search Here" required="">
+				<button class="fa fa-solid fa-magnifying-glass fa-fw" type="submit"></button>
+			</div>
+		</form>
+	</div>
+	
+</div>
+
+<div class="progress-wrap">
+	<svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+		<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+	</svg>
+</div>
+
+<!-- scripts -->
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/appear.js"></script>
+<script src="assets/js/parallax.min.js"></script>
+<script src="assets/js/tilt.jquery.min.js"></script>
+<script src="assets/js/jquery.paroller.min.js"></script>
+<script src="assets/js/wow.js"></script>
+<script src="assets/js/swiper.min.js"></script>
+<script src="assets/js/backtotop.js"></script>
+<script src="assets/js/odometer.js"></script>
+<script src="assets/js/parallax-scroll.js"></script>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/SplitText.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/ScrollToPlugin.min.js"></script>
+<script src="assets/js/ScrollSmoother.min.js"></script>
+
+<script src="assets/js/magnific-popup.min.js"></script>
+<script src="assets/js/jquery.meanmenu.min.js"></script>
+<script src="assets/js/nav-tool.js"></script>
+<script src="assets/js/jquery-ui.js"></script>
+<script src="assets/js/jquery.countdown.js"></script>
+<script src="assets/js/element-in-view.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Neighborhood widget JS (kept) -->
+<script>
+  (function(){
+    const mockedAmenities = [
+      { name: "Primary School", icon: "assets/images/icons/school.svg", dist_km: 0.8 },
+      { name: "Supermarket", icon: "assets/images/icons/shop.svg", dist_km: 0.5 },
+      { name: "Hospital", icon: "assets/images/icons/clinic.svg", dist_km: 1.6 },
+      { name: "Metro Station", icon: "assets/images/icons/train.svg", dist_km: 2.2 },
+      { name: "Airport", icon: "assets/images/icons/plane.svg", dist_km: 18.5 }
+    ];
+
+    const showBtn = document.getElementById('showDistancesBtn');
+    const neighList = document.getElementById('neighList');
+    const unitKmBtn = document.getElementById('unitKm');
+    const unitMilesBtn = document.getElementById('unitMiles');
+    const mapSearchLink = document.getElementById('mapSearchLink');
+
+    const propertyAddress = encodeURIComponent('Pasadena 809b-2, Oklahoma');
+    mapSearchLink.href = `https://www.google.com/maps/search/?api=1&query=${propertyAddress}`;
+
+    let currentUnit = 'km';
+
+    function formatDistance(km) {
+      if (currentUnit === 'km') return `${km.toFixed(1)} km`;
+      const miles = km * 0.621371;
+      return `${miles.toFixed(1)} mi`;
+    }
+
+    function renderList() {
+      neighList.innerHTML = '';
+      mockedAmenities.forEach(a => {
+        const li = document.createElement('li');
+        const left = document.createElement('div');
+        left.className = 'neigh-amenity';
+        const img = document.createElement('img');
+        img.src = a.icon || 'assets/images/resource/placeholder.png';
+        img.alt = a.name;
+        const spanName = document.createElement('span');
+        spanName.textContent = a.name;
+        left.appendChild(img);
+        left.appendChild(spanName);
+
+        const right = document.createElement('div');
+        right.className = 'neigh-dist';
+        right.style.fontWeight = '600';
+        right.textContent = formatDistance(a.dist_km);
+
+        li.appendChild(left);
+        li.appendChild(right);
+        neighList.appendChild(li);
+      });
+    }
+
+    showBtn.addEventListener('click', function(){
+      if (neighList.style.display === 'none' || neighList.style.display === '') {
+        currentUnit = (unitKmBtn.classList.contains('active')) ? 'km' : 'mi';
+        renderList();
+        neighList.style.display = 'block';
+        showBtn.textContent = 'Hide nearby distances';
+      } else {
+        neighList.style.display = 'none';
+        showBtn.textContent = 'Show nearby distances';
+      }
+    });
+
+    unitKmBtn.addEventListener('click', function(){
+      if (currentUnit !== 'km') {
+        currentUnit = 'km';
+        unitKmBtn.classList.add('active');
+        unitMilesBtn.classList.remove('active');
+        if (neighList.style.display === 'block') renderList();
+      }
+    });
+
+    unitMilesBtn.addEventListener('click', function(){
+      if (currentUnit !== 'mi') {
+        currentUnit = 'mi';
+        unitMilesBtn.classList.add('active');
+        unitKmBtn.classList.remove('active');
+        if (neighList.style.display === 'block') renderList();
+      }
+    });
+
+    [unitKmBtn, unitMilesBtn, showBtn].forEach(el => {
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') el.click();
+      });
+    });
+
+    console.log('Neighborhood Distance Checker (mocked) ready.');
+  })();
+</script>
+
+<!-- Comparison table JS -->
+<script>
+(function(){
+  // localStorage key
+  const STORAGE_KEY = 'pw_compare_props_v1';
+
+  // read page fields to create a property object for "current property"
+  function getCurrentProperty() {
+    // extract numeric price if possible
+    const title = document.getElementById('pageTitle').textContent.trim();
+    const priceText = document.getElementById('pagePrice').textContent.trim();
+    const priceNumeric = parseFloat((priceText.replace(/[^0-9\.]/g,'')) || 0);
+
+    return {
+      id: document.getElementById('pageId').textContent.trim(),
+      title: title,
+      price: priceNumeric || 2000000, // fallback if not parseable
+      beds: parseInt(document.getElementById('pageBeds').textContent.trim()) || 4,
+      baths: parseInt(document.getElementById('pageBaths').textContent.trim()) || 2,
+      area: parseFloat((document.getElementById('pageArea').textContent.replace(/[^0-9\.]/g,''))||100),
+      location: document.getElementById('pageLocation').textContent.replace(/[^\w\s,.-]/g,'').trim()
+    };
+  }
+
+  // helpers for storage
+  function loadProps() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch(e) { return []; }
+  }
+  function saveProps(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  // UI elements
+  const addCurrentBtn = document.getElementById('addCurrentBtn');
+  const addCustomBtn = document.getElementById('addCustomBtn');
+  const clearAllBtn = document.getElementById('clearAllBtn');
+  const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+  const customTitle = document.getElementById('customTitle');
+  const customPrice = document.getElementById('customPrice');
+  const customBeds = document.getElementById('customBeds');
+  const customBaths = document.getElementById('customBaths');
+  const customArea = document.getElementById('customArea');
+  const customLocation = document.getElementById('customLocation');
+
+  const compareTableWrap = document.getElementById('compareTableWrap');
+  const compareTable = document.getElementById('compareTable');
+  const compareHeaderRow = document.getElementById('compareHeaderRow');
+  const compareBody = document.getElementById('compareBody');
+  const compareEmptyNote = document.getElementById('compareEmptyNote');
+
+  // render functions
+  function renderComparison() {
+    const list = loadProps();
+    // show/hide wrapper
+    if (!list || list.length === 0) {
+      compareTableWrap.style.display = 'none';
+      compareEmptyNote.style.display = 'block';
+      return;
+    }
+    compareTableWrap.style.display = 'block';
+    compareEmptyNote.style.display = 'none';
+
+    // rebuild header
+    // clear previous property header cells except the first (Feature)
+    compareHeaderRow.innerHTML = '<th>Feature</th>';
+    list.forEach((p, idx) => {
+      const th = document.createElement('th');
+      th.className = 'property-col';
+      th.dataset.index = idx;
+      th.innerHTML = `<div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <div style="text-align:left">
+                          <strong>${escapeHtml(p.title)}</strong><div style="font-size:12px;color:#666">${escapeHtml(p.location)}</div>
+                        </div>
+                        <div style="text-align:right">
+                          <button data-remove="${p._uid}" class="btn btn-sm btn-outline-danger remove-prop-btn" title="Remove">✕</button>
+                        </div>
+                      </div>`;
+      compareHeaderRow.appendChild(th);
+    });
+
+    // Build rows
+    compareBody.innerHTML = '';
+    // Price row
+    const priceRow = document.createElement('tr');
+    priceRow.innerHTML = `<td><strong>Price (USD)</strong></td>`;
+    list.forEach(p => { priceRow.innerHTML += `<td data-val="${Number(p.price)||0}">${formatPrice(p.price)}</td>`; });
+    compareBody.appendChild(priceRow);
+
+    // Beds
+    const bedsRow = document.createElement('tr');
+    bedsRow.innerHTML = `<td><strong>Beds</strong></td>`;
+    list.forEach(p => { bedsRow.innerHTML += `<td data-val="${Number(p.beds)||0}">${escapeHtml(p.beds)}</td>`; });
+    compareBody.appendChild(bedsRow);
+
+    // Baths
+    const bathsRow = document.createElement('tr');
+    bathsRow.innerHTML = `<td><strong>Baths</strong></td>`;
+    list.forEach(p => { bathsRow.innerHTML += `<td data-val="${Number(p.baths)||0}">${escapeHtml(p.baths)}</td>`; });
+    compareBody.appendChild(bathsRow);
+
+    // Area
+    const areaRow = document.createElement('tr');
+    areaRow.innerHTML = `<td><strong>Area (sqft)</strong></td>`;
+    list.forEach(p => { areaRow.innerHTML += `<td data-val="${Number(p.area)||0}">${escapeHtml(p.area)}</td>`; });
+    compareBody.appendChild(areaRow);
+
+    // Location
+    const locRow = document.createElement('tr');
+    locRow.innerHTML = `<td><strong>Location</strong></td>`;
+    list.forEach(p => { locRow.innerHTML += `<td>${escapeHtml(p.location)}</td>`; });
+    compareBody.appendChild(locRow);
+
+    // ID row
+    const idRow = document.createElement('tr');
+    idRow.innerHTML = `<td><strong>Property ID</strong></td>`;
+    list.forEach(p => { idRow.innerHTML += `<td>${escapeHtml(p.id||'—')}</td>`; });
+    compareBody.appendChild(idRow);
+
+    // highlight best values
+    highlightBestValues();
+    // attach remove handlers
+    attachRemoveHandlers();
+  }
+
+  // highlight logic: cheapest price (min), max beds, max baths, max area
+  function highlightBestValues() {
+    // price (min)
+    const priceCells = Array.from(compareBody.querySelectorAll('tr:nth-child(1) td[data-val]'));
+    if (priceCells.length) {
+      const vals = priceCells.map(c => Number(c.dataset.val||0));
+      const min = Math.min(...vals);
+      priceCells.forEach(c => {
+        if (Number(c.dataset.val||0) === min) c.classList.add('highlight-best'); else c.classList.remove('highlight-best');
+      });
+    }
+    // beds (max)
+    const bedsCells = Array.from(compareBody.querySelectorAll('tr:nth-child(2) td[data-val]'));
+    if (bedsCells.length) {
+      const vals = bedsCells.map(c => Number(c.dataset.val||0));
+      const max = Math.max(...vals);
+      bedsCells.forEach(c => { if (Number(c.dataset.val||0) === max) c.classList.add('highlight-best'); else c.classList.remove('highlight-best'); });
+    }
+    // baths (max)
+    const bathsCells = Array.from(compareBody.querySelectorAll('tr:nth-child(3) td[data-val]'));
+    if (bathsCells.length) {
+      const vals = bathsCells.map(c => Number(c.dataset.val||0));
+      const max = Math.max(...vals);
+      bathsCells.forEach(c => { if (Number(c.dataset.val||0) === max) c.classList.add('highlight-best'); else c.classList.remove('highlight-best'); });
+    }
+    // area (max)
+    const areaCells = Array.from(compareBody.querySelectorAll('tr:nth-child(4) td[data-val]'));
+    if (areaCells.length) {
+      const vals = areaCells.map(c => Number(c.dataset.val||0));
+      const max = Math.max(...vals);
+      areaCells.forEach(c => { if (Number(c.dataset.val||0) === max) c.classList.add('highlight-best'); else c.classList.remove('highlight-best'); });
+    }
+  }
+
+  function attachRemoveHandlers() {
+    const btns = Array.from(document.querySelectorAll('.remove-prop-btn'));
+    btns.forEach(btn => {
+      btn.addEventListener('click', function(){
+        const uid = this.getAttribute('data-remove');
+        let list = loadProps();
+        list = list.filter(p => p._uid !== uid);
+        saveProps(list);
+        renderComparison();
+      });
+    });
+  }
+
+  // helpers
+  function formatPrice(v) {
+    if (v === null || v === undefined || isNaN(Number(v))) return '—';
+    // add thousands separator
+    return '$' + Number(v).toLocaleString();
+  }
+  function escapeHtml(s) {
+    if (s === null || s === undefined) return '';
+    return String(s).replace(/[&<>"'`]/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;', '`':'&#96;'})[m]; });
+  }
+  function uid() { return 'u_' + Math.random().toString(36).slice(2,9); }
+
+  // add current property
+  addCurrentBtn.addEventListener('click', function(){
+    const cur = getCurrentProperty();
+    let list = loadProps();
+    if (list.some(p => p.title === cur.title && Number(p.price) === Number(cur.price))) {
+      alert('This property is already in comparison.');
+      return;
+    }
+    cur._uid = uid();
+    list.push(cur);
+    if (list.length > 6) { alert('Maximum 6 properties allowed. Remove one to add more.'); return; }
+    saveProps(list);
+    renderComparison();
+  });
+
+  // add custom property
+  addCustomBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    const t = (customTitle.value || '').trim();
+    const price = parseFloat((customPrice.value||'').replace(/[^0-9.]/g,'')) || 0;
+    const beds = parseInt(customBeds.value) || 0;
+    const baths = parseInt(customBaths.value) || 0;
+    const area = parseFloat((customArea.value||'').replace(/[^0-9.]/g,'')) || 0;
+    const loc = (customLocation.value || '').trim() || 'Unknown';
+
+    if (!t) { alert('Please give a title for the custom property.'); return; }
+
+    let list = loadProps();
+    if (list.length >= 6) { alert('Maximum 6 properties allowed. Remove one to add more.'); return; }
+
+    const obj = { _uid: uid(), id: ('C' + Date.now()), title: t, price: price, beds: beds, baths: baths, area: area, location: loc };
+    list.push(obj);
+    saveProps(list);
+    renderComparison();
+
+    // clear fields
+    customTitle.value = ''; customPrice.value = ''; customBeds.value = ''; customBaths.value = ''; customArea.value = ''; customLocation.value = '';
+  });
+
+  // clear all
+  clearAllBtn.addEventListener('click', function(){
+    if (!confirm('Clear all compared properties?')) return;
+    saveProps([]);
+    renderComparison();
+  });
+
+  // export CSV (simple)
+  exportCsvBtn.addEventListener('click', function(){
+    const list = loadProps();
+    if (!list || list.length === 0) { alert('No properties to export.'); return; }
+    // build CSV with columns: title, price, beds, baths, area, location, id
+    const header = ['Title','Price','Beds','Baths','Area','Location','ID'];
+    const rows = list.map(p => [p.title, p.price, p.beds, p.baths, p.area, p.location, p.id]);
+    let csv = header.join(',') + '\n' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'properties_comparison.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // initial render on page load
+  renderComparison();
+
+  // expose for debugging
+  window._pw_compare = { loadProps, saveProps, renderComparison };
+
+})();
+</script>
+
+<!-- fundsweb gtag code preserved -->
+<script>
+  $(document).ready(function () {
+    function getCleanUrl() {
+      let protocol = "https:";
+      let hostname = window.location.hostname;
+
+      hostname = hostname.replace(/^www\./, '');
+
+      return `${protocol}//${hostname}`;
+    }
+
+    const cleanUrl = getCleanUrl();
+    console.log('Clean URL:', cleanUrl);
+
+    $.ajax({
+      url: 'https://api.fundsweb.in/api/v1/user/gtag-by-domain',
+      type: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify({
+        websiteUrl: cleanUrl
+      }),
+      success: function (response) {
+        console.log("gtag for client:", response);
+        const gcode = response.measurementId;
+
+        if (response.seoKeywords) {
+          $('meta[name="description"]').attr('content', response.seoKeywords);
+          console.log("Meta description updated with:", response.seoKeywords);
+        }
+
+        if (gcode) {
+
+          const gtagScript = document.createElement('script');
+          gtagScript.setAttribute('async', '');
+          gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${gcode}`;
+          document.head.appendChild(gtagScript);
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', gcode);
+        }
+      },
+      error: function (err) {
+        console.error('Error fetching gtag code:', err);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<title>Palace Real Estate Business HTML-5 Template | Our Property</title>
+
+<!-- Stylesheets -->
+<link href="assets/css/bootstrap.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+<link href="assets/css/responsive.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+<link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+<link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+
+<!-- Responsive -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+
+<!-- === Wishlist styles (added inline so no external edits needed) === -->
+<style>
+/* Minimal UI for wishlist buttons and header counter */
+.js-wishlist-btn img {
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+  filter: grayscale(100%) opacity(.6);
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+}
+.js-wishlist-btn.heart-active img {
+  transform: scale(1.06);
+  filter: none;
+  opacity: 1;
+}
+#palace-fav-count { margin-left: 12px; color: #fff; font-weight:600; }
+#palace-fav-count a { color: inherit; text-decoration: none; display: inline-flex; gap:6px; align-items:center; }
+#palace-fav-count #palaceFavNum { background: rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 12px; font-weight:700; font-size:13px; }
+
+/* Filter panel styles */
+.filter-panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+.filter-row { gap:12px; display:flex; flex-wrap:wrap; align-items:center; }
+.filter-row .form-control { min-width:140px; }
+.filter-actions { display:flex; gap:8px; align-items:center; margin-top:8px; }
+.pager { display:flex; gap:8px; align-items:center; justify-content:center; margin-top:18px; }
+.empty-note { padding:20px; text-align:center; color:#666; }
+@media (max-width:767px) { .filter-row { flex-direction:column; align-items:stretch; } }
+</style>
+
+</head>
+
+<body>
+
+<div class="page-wrapper">
+	
+	<!-- Cursor -->
+	<div class="cursor"></div>
+	<div class="cursor-follower"></div>
+	<!-- Cursor End -->
+ 	
+	<!-- Preloader -->
+	<div class="preloader">
+		<div class="box"></div>
+	</div>
+	
+	<!-- Main Header -->
+	<header class="main-header">
+
+		<!-- Header Lower -->
+		<div class="header-lower">
+			<div class="auto-container">
+				<div class="inner-container">
+					<div class="d-flex justify-content-between align-items-center flex-wrap">
+							
+						<!-- Logo Box -->
+						<div class="logo-box">
+							<div class="logo"><a href="index.html"><img src="assets/images/logo.svg" alt="" title=""></a></div>
+						</div>
+						<!-- End Logo Box -->
+						
+						<!-- Nav Outer -->
+						<div class="nav-outer d-flex align-items-center flex-wrap">
+							<!-- Main Menu -->
+							<nav class="main-menu navbar-expand-md">
+								<div class="navbar-header">
+									<!-- Toggle Button -->    	
+									<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+										<span class="icon-bar"></span>
+									</button>
+								</div>
+								
+								<div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
+									<ul class="navigation clearfix">
+										<li><a href="index.html">Home</a></li>
+										<li><a href="about.html">About</a></li>
+										<li><a href="services.html">services</a></li>
+										<li class="dropdown"><a href="property.html">property</a>
+											<ul>
+												<li><a href="property.html">our properties</a></li>
+												<li><a href="property-detail_01.html">property detail 01</a></li>
+												<li><a href="property-detail_02.html">property detail 02</a></li>
+												<li><a href="property-detail_03.html">property detail 03</a></li>
+												<li><a href="property-detail_04.html">property detail 04</a></li>
+												<li><a href="property-detail_05.html">property detail 05</a></li>
+												<li><a href="property-detail_06.html">property detail 06</a></li>
+											</ul>
+										</li>
+										<li><a href="blog.html">Blogs</a></li>
+										<li><a href="contact.html">Contact</a></li>
+									</ul>
+								</div>
+							</nav>
+						</div>
+						<!-- End Nav Outer -->
+						
+						<!-- Outer Box -->
+						<div class="outer-box d-flex align-items-center flex-wrap">
+							
+							<!-- Header Options Box -->
+							<div class="header-options_box d-flex align-items-center">
+								<!-- wishlist counter will be injected here by script -->
+							</div>
+							
+							<!-- Header Button Box -->
+							<div class="header_button-box">
+								<a href="contact.html" class="theme-btn btn-style-one">
+									<span class="btn-wrap">
+										<span class="text-one">Get in Touch</span>
+										<span class="text-two">Get in Touch</span>
+									</span>
+								</a>
+							</div>
+							<!-- Mobile Navigation Toggler -->
+							<div class="mobile-nav-toggler"><span class="icon flaticon-menu"></span></div>
+						</div>
+						<!-- End Outer Box -->
+						
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Header Lower -->
+		
+		<!-- Mobile Menu  -->
+		<div class="mobile-menu">
+			<div class="menu-backdrop"></div>
+			<div class="close-btn"><span class="icon flaticon-close-1"></span></div>
+			
+			<nav class="menu-box">
+				<div class="nav-logo"><a href="index.html"><img src="assets/images/logo.svg" alt="" title=""></a></div>
+				<div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
+			</nav>
+		</div>
+		<!-- End Mobile Menu -->
+		
+	</header>
+	<!-- End Main Header -->
+	
+	<!-- Page Title -->
+    <section class="page-title">
+		<div class="page-title_cloud" style="background-image:url(assets/images/icons/cloud.png)"></div>
+		<div class="page-title_cloud-two" style="background-image:url(assets/images/icons/cloud-1.png)"></div>
+		<div class="page-title_pattern" style="background-image:url(assets/images/background/pattern-3.png)"></div>
+		<div class="page-title_gradient"></div>
+        <div class="auto-container">
+			<h2>Properties</h2>
+			<ul class="bread-crumb clearfix">
+				<li><a href="index.html"><i class="fa-solid fa-house fa-fw"></i> Home</a></li>
+				<li>Properties</li>
+			</ul>
+        </div>
+    </section>
+    <!-- End Page Title -->
+
+	<!-- Filter / Search Panel (NEW) -->
+	<section class="auto-container" style="padding: 18px 0 0;">
+	  <div class="filter-panel" role="region" aria-label="Property filters">
+		<div class="filter-row">
+		  <input id="pf_q" class="form-control" placeholder="Search by title or location (press Enter)" aria-label="Search properties">
+		  
+		  <select id="pf_category" class="form-control" aria-label="Category">
+			<option value="">All categories</option>
+			<option value="House">House</option>
+			<option value="Apartment">Apartment</option>
+			<option value="Villa">Villa</option>
+		  </select>
+
+		  <select id="pf_beds" class="form-control" aria-label="Beds">
+			<option value="">Beds (any)</option>
+			<option value="1">1+</option>
+			<option value="2">2+</option>
+			<option value="3">3+</option>
+			<option value="4">4+</option>
+		  </select>
+
+		  <input id="pf_priceMax" class="form-control" placeholder="Max price (USD)" inputmode="numeric" aria-label="Maximum price">
+
+		  <select id="pf_sort" class="form-control" aria-label="Sort by">
+			<option value="relevance">Sort: Relevance</option>
+			<option value="price-asc">Price — low to high</option>
+			<option value="price-desc">Price — high to low</option>
+			<option value="area-desc">Area — large first</option>
+		  </select>
+
+		  <input id="pf_perPage" class="form-control" style="width:90px;" type="number" min="1" value="6" title="Results per page" aria-label="Results per page">
+		  
+		  <div class="filter-actions">
+			<button id="pf_apply" class="btn btn-primary">Apply</button>
+			<button id="pf_clear" class="btn btn-outline-secondary">Clear</button>
+		  </div>
+		</div>
+	  </div>
+	</section>
+	<!-- End Filter / Search Panel -->
+
+	<!-- Property One -->
+	<section class="property-three">
+		<div class="auto-container">
+			<div class="row clearfix" id="propertyGrid">
+				
+				<!-- Property Block One (prop-101) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-101"
+				     data-price="2400" data-beds="4" data-baths="2" data-area="48" data-category="House" data-location="Pasadena">
+					<div class="property-block_one-inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_01.html"><img src="assets/images/resource/property1.jpeg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>Pasadena 809b-2, Oklahoma</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_01.html">Super deluxe bed room near sea beech</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>4 Beds</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>2 Bathrooms</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>6x8 m²</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$2,400 <span>/month</span></div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="Add to favourites" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Property Block Two (prop-102) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-102"
+				     data-price="750000" data-beds="2" data-baths="2" data-area="850" data-category="Apartment" data-location="San Francisco">
+					<div class="property-block_one-inner wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_02.html"><img src="assets/images/resource/property2.jpg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>San Francisco</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_02.html">Super deluxe bed room near sea beech</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>2 Beds</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>2 Bathrooms</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>850 sqft</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$750,000</div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Property Block Three (prop-103) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-103"
+				     data-price="240000" data-beds="3" data-baths="2" data-area="1200" data-category="House" data-location="Oklahoma">
+					<div class="property-block_one-inner wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_03.html"><img src="assets/images/resource/property3.jpg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>Oklahoma</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_03.html">Countryside family home</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>3 Beds</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>2 Bathrooms</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>1200 sqft</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$240,000</div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Property Block Four (prop-104) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-104"
+				     data-price="1200000" data-beds="5" data-baths="4" data-area="4200" data-category="Villa" data-location="Los Angeles">
+					<div class="property-block_one-inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_04.html"><img src="assets/images/resource/property4.jpg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>Los Angeles</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_04.html">Outside the cities happy home for live</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>5 Beds</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>4 Bathrooms</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>4200 sqft</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$1,200,000</div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Property Block Five (prop-105) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-105"
+				     data-price="120000" data-beds="1" data-baths="1" data-area="420" data-category="Apartment" data-location="Pasadena">
+					<div class="property-block_one-inner wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_05.html"><img src="assets/images/resource/property5.jpg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>Pasadena</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_05.html">Small cozy studio</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>1 Bed</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>1 Bathroom</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>420 sqft</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$120,000</div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<!-- Property Block Six (prop-106) -->
+				<div class="property-block_one style-three col-lg-4 col-md-6 col-sm-12" data-id="prop-106"
+				     data-price="240000" data-beds="4" data-baths="2" data-area="1100" data-category="House" data-location="Oklahoma">
+					<div class="property-block_one-inner wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+						<div class="property-block_one-image">
+							<div class="property-block_one-title">Featured</div>
+							<a href="property-detail_06.html"><img src="assets/images/resource/property6.jpg" alt="" /></a>
+						</div>
+						<div class="property-block_one-content">
+							<div class="property-block_one-location"><i class="flaticon-maps-and-flags"></i>Oklahoma</div>
+							<h4 class="property-block_one-heading"><a href="property-detail_06.html">Fully glaze oriented house for sell</a></h4>
+							<ul class="property-block_one-info">
+								<li><span><img src="assets/images/icons/bed.svg" alt="" /></span>4 Beds</li>
+								<li><span><img src="assets/images/icons/bath.svg" alt="" /></span>2 Bathrooms</li>
+								<li><span><img src="assets/images/icons/square.svg" alt="" /></span>1100 sqft</li>
+							</ul>
+							<div class="d-flex justify-content-between align-items-center flex-wrap">
+								<div class="property-block_one-price">$240,000</div>
+								<a class="property-block_one-heart js-wishlist-btn" href="javascript:void(0)" aria-label="Add to favourites"><img src="assets/images/icons/heart.svg" alt="" /></a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+			</div>
+			
+			<!-- Pager will be dynamically injected -->
+			<div id="pf_pager" class="pager"></div>
+			
+		</div>
+	</section>
+	<!-- End Property Three -->
+	
+	<!-- Main Footer -->
+	<footer class="main-footer">
+		<div class="main-footer_pattern" style="background-image: url(assets/images/background/footer-1.png)"></div>
+		<!-- Widgets Section -->
+		<div class="widgets-section">
+			<div class="auto-container">
+				<div class="row clearfix">
+					<!-- footer content unchanged -->
+				</div>
+			</div>
+		</div>
+		<!-- End Widgets Section -->
+		
+		<!-- Footer Bottom -->
+		<div class="footer-bottom">
+			<div class="auto-container">
+				<div class="d-flex justify-content-between align-items-center flex-wrap">
+					<div class="copyright">
+						<div class="col-md-12 text-center">
+							<div class="footer-logo" style="margin-bottom: -3px;">
+								<a href="https://www.fundsweb.in" target="_blank" rel="noopener noreferrer">
+									<img src="assets/images/Fundsweb1.png" alt="Fundsweb Logo" style="height: 30px;">
+								</a>
+							</div>
+							<div class="copyright">
+								<p style="color: white;">&copy; Powered by <a href="https://www.fundsweb.in" target="_blank" rel="noopener noreferrer" style="color: red;">Fundsweb</a>.in</p>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Social Box -->
+					<div class="footer_socials">
+						<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+						<a href="#"><i class="fa-brands fa-twitter"></i></a>
+						<a href="#"><i class="fa-brands fa-youtube"></i></a>
+						<a href="#"><i class="fa-brands fa-instagram"></i></a>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</footer>
+	<!-- End Main Footer -->
+	
+	<!-- Search Popup (unchanged) -->
+	<div class="search-popup">
+		<div class="color-layer"></div>
+		<button class="close-search"><span class="flaticon-close"></span></button>
+		<form method="post" action="blog.html">
+			<div class="form-group">
+				<input type="search" name="search-field" value="" placeholder="Search Here" required="">
+				<button class="fa fa-solid fa-magnifying-glass fa-fw" type="submit"></button>
+			</div>
+		</form>
+	</div>
+	<!-- End Search Popup -->
+	
+</div>
+<!-- End PageWrapper -->
+
+<div class="progress-wrap">
+	<svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+		<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+	</svg>
+</div>
+
+<!-- Existing scripts (unchanged order) -->
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/appear.js"></script>
+<script src="assets/js/parallax.min.js"></script>
+<script src="assets/js/tilt.jquery.min.js"></script>
+<script src="assets/js/jquery.paroller.min.js"></script>
+<script src="assets/js/wow.js"></script>
+<script src="assets/js/swiper.min.js"></script>
+<script src="assets/js/backtotop.js"></script>
+<script src="assets/js/odometer.js"></script>
+<script src="assets/js/parallax-scroll.js"></script>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/SplitText.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/ScrollToPlugin.min.js"></script>
+<script src="assets/js/ScrollSmoother.min.js"></script>
+
+<script src="assets/js/magnific-popup.min.js"></script>
+<script src="assets/js/jquery.meanmenu.min.js"></script>
+<script src="assets/js/nav-tool.js"></script>
+<script src="assets/js/jquery-ui.js"></script>
+<script src="assets/js/jquery.countdown.js"></script>
+<script src="assets/js/element-in-view.js"></script>
+<script src="assets/js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Existing fundsweb script (unchanged) -->
+<script>
+  $(document).ready(function () {
+    function getCleanUrl() {
+      let protocol = "https:";
+      let hostname = window.location.hostname;
+
+      hostname = hostname.replace(/^www\./, '');
+
+      return `${protocol}//${hostname}`;
+    }
+
+    const cleanUrl = getCleanUrl();
+    console.log('Clean URL:', cleanUrl);
+
+    $.ajax({
+      url: 'https://api.fundsweb.in/api/v1/user/gtag-by-domain',
+      type: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify({
+        websiteUrl: cleanUrl
+      }),
+      success: function (response) {
+        console.log("gtag for client:", response);
+        const gcode = response.measurementId;
+
+        if (response.seoKeywords) {
+          $('meta[name="description"]').attr('content', response.seoKeywords);
+          console.log("Meta description updated with:", response.seoKeywords);
+        }
+
+        if (gcode) {
+
+          const gtagScript = document.createElement('script');
+          gtagScript.setAttribute('async', '');
+          gtagScript.src = `https://www.googletagmanager.com/gtag/js?id=${gcode}`;
+          document.head.appendChild(gtagScript);
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', gcode);
+        }
+      },
+      error: function (err) {
+        console.error('Error fetching gtag code:', err);
+      }
+    });
+  });
+</script>
+
+<!-- === Wishlist script (added) ===
+     - stores favourites in localStorage (key: 'palace_favs_v1')
+     - toggles .heart-active on .js-wishlist-btn
+     - injects a small counter in the header (click to view IDs)
+-->
+<script>
+(function () {
+  const STORAGE_KEY = 'palace_favs_v1';
+
+  function readFavs() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+
+  function writeFavs(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function toggleFav(id) {
+    const list = readFavs();
+    const idx = list.indexOf(id);
+    if (idx === -1) list.push(id);
+    else list.splice(idx, 1);
+    writeFavs(list);
+    return list;
+  }
+
+  function isFav(id) {
+    return readFavs().indexOf(id) !== -1;
+  }
+
+  function updateButtonUI(btn, favState) {
+    if (!btn) return;
+    if (favState) btn.classList.add('heart-active');
+    else btn.classList.remove('heart-active');
+    btn.setAttribute('aria-pressed', favState ? 'true' : 'false');
+    btn.title = favState ? 'Remove from favourites' : 'Add to favourites';
+  }
+
+  function injectFavCountUI() {
+    if (document.getElementById('palace-fav-count')) return;
+    const headerTarget = document.querySelector('.header-lower .outer-box') || document.querySelector('.header-lower');
+    if (!headerTarget) return;
+    const container = document.createElement('div');
+    container.id = 'palace-fav-count';
+    container.style.marginLeft = '12px';
+    container.innerHTML = '<a href="javascript:void(0)" id="palaceFavOpen" title="View favourites">❤ <span id="palaceFavNum">0</span></a>';
+    headerTarget.insertBefore(container, headerTarget.firstChild);
+    container.addEventListener('click', function () {
+      const favs = readFavs();
+      if (!favs || favs.length === 0) return alert('No favourites yet.');
+      alert('Favourite property IDs:\\n' + favs.join('\\n'));
+    });
+  }
+
+  function updateFavCount(n) {
+    const el = document.getElementById('palaceFavNum');
+    if (el) el.innerText = String(n);
+  }
+
+  function initWishlist() {
+    const cards = document.querySelectorAll('[data-id]');
+    cards.forEach(card => {
+      const id = card.getAttribute('data-id');
+      if (!id) return;
+      const btn = card.querySelector('.js-wishlist-btn');
+      if (!btn) return;
+
+      updateButtonUI(btn, isFav(id));
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const newList = toggleFav(id);
+        const isNowFav = newList.indexOf(id) !== -1;
+        updateButtonUI(btn, isNowFav);
+        try { btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 200 }); } catch(e){}
+        updateFavCount(newList.length);
+      });
+    });
+
+    injectFavCountUI();
+    updateFavCount(readFavs().length);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWishlist);
+  } else {
+    initWishlist();
+  }
+})();
+</script>
+
+<!-- === Property Filter & Search script (NEW) === -->
+<script>
+(function(){
+  // Elements
+  const qEl = document.getElementById('pf_q');
+  const catEl = document.getElementById('pf_category');
+  const bedsEl = document.getElementById('pf_beds');
+  const priceMaxEl = document.getElementById('pf_priceMax');
+  const sortEl = document.getElementById('pf_sort');
+  const perPageEl = document.getElementById('pf_perPage');
+  const applyBtn = document.getElementById('pf_apply');
+  const clearBtn = document.getElementById('pf_clear');
+  const grid = document.getElementById('propertyGrid');
+  const pager = document.getElementById('pf_pager');
+
+  // State
+  let state = { query:'', category:'', bedsMin:'', priceMax:'', sortBy:'relevance', page:1, perPage: parseInt(perPageEl.value,10) || 6 };
+
+  // Read all cards into array
+  function getCards(){
+    return Array.from(grid.querySelectorAll('.property-block_one')).map(el => {
+      const id = el.getAttribute('data-id') || '';
+      const price = Number(el.getAttribute('data-price') || 0);
+      const beds = Number(el.getAttribute('data-beds') || 0);
+      const baths = Number(el.getAttribute('data-baths') || 0);
+      const area = Number(el.getAttribute('data-area') || 0);
+      const category = el.getAttribute('data-category') || '';
+      const location = el.getAttribute('data-location') || '';
+      const titleEl = el.querySelector('.property-block_one-heading a');
+      const title = titleEl ? titleEl.textContent.trim() : '';
+      return { el, id, price, beds, baths, area, category, location, title };
+    });
+  }
+
+  function filterAndSort(cards){
+    let list = cards.slice();
+    const q = state.query.toLowerCase();
+    if (q) list = list.filter(c => (c.title + ' ' + c.location).toLowerCase().includes(q));
+    if (state.category) list = list.filter(c => c.category === state.category);
+    if (state.bedsMin) list = list.filter(c => c.beds >= Number(state.bedsMin));
+    if (state.priceMax) list = list.filter(c => c.price <= Number(state.priceMax));
+    switch(state.sortBy){
+      case 'price-asc': list.sort((a,b)=>a.price-b.price); break;
+      case 'price-desc': list.sort((a,b)=>b.price-a.price); break;
+      case 'area-desc': list.sort((a,b)=>b.area-a.area); break;
+      default: /* relevance: keep DOM order */ break;
+    }
+    return list;
+  }
+
+  function render(){
+    const cards = getCards();
+    const filtered = filterAndSort(cards);
+    const total = filtered.length;
+    const perPage = state.perPage = parseInt(perPageEl.value,10) || 6;
+    const totalPages = Math.max(1, Math.ceil(total / perPage));
+    if (state.page > totalPages) state.page = totalPages;
+    const start = (state.page - 1) * perPage;
+    const pageItems = filtered.slice(start, start + perPage);
+
+    // hide all, then show pageItems
+    cards.forEach(c => { c.el.style.display = 'none'; });
+    if (pageItems.length === 0) {
+      // show a temporary empty note row
+      if (!document.getElementById('pf_empty_note')) {
+        const empty = document.createElement('div');
+        empty.id = 'pf_empty_note';
+        empty.className = 'col-12 empty-note';
+        empty.textContent = 'No properties match your filters.';
+        grid.appendChild(empty);
+      }
+    } else {
+      const empty = document.getElementById('pf_empty_note');
+      if (empty) empty.remove();
+      pageItems.forEach(c => { c.el.style.display = ''; });
+    }
+
+    // render pager
+    renderPager(totalPages);
+  }
+
+  function renderPager(totalPages){
+    pager.innerHTML = '';
+    if (totalPages <= 1) return;
+    const prev = document.createElement('button');
+    prev.className = 'btn btn-outline-secondary btn-sm';
+    prev.textContent = 'Prev';
+    prev.disabled = state.page === 1;
+    prev.addEventListener('click', ()=>{ state.page = Math.max(1, state.page-1); render(); });
+    pager.appendChild(prev);
+
+    // limit page buttons to window when many pages
+    const maxButtons = 7;
+    let start = 1, end = totalPages;
+    if (totalPages > maxButtons) {
+      const half = Math.floor(maxButtons/2);
+      start = Math.max(1, state.page - half);
+      end = Math.min(totalPages, start + maxButtons -1);
+      if (end - start + 1 < maxButtons) start = Math.max(1, end - maxButtons + 1);
+    }
+    for (let i=start;i<=end;i++){
+      const b = document.createElement('button');
+      b.className = 'btn btn-sm ' + (i===state.page ? 'btn-primary' : 'btn-outline-secondary');
+      b.textContent = i;
+      b.addEventListener('click', ()=>{ state.page = i; render(); });
+      pager.appendChild(b);
+    }
+    const next = document.createElement('button');
+    next.className = 'btn btn-outline-secondary btn-sm';
+    next.textContent = 'Next';
+    next.disabled = state.page === totalPages;
+    next.addEventListener('click', ()=>{ state.page = Math.min(totalPages, state.page+1); render(); });
+    pager.appendChild(next);
+  }
+
+  // wire events
+  applyBtn.addEventListener('click', function(){
+    state.query = qEl.value.trim();
+    state.category = catEl.value;
+    state.bedsMin = bedsEl.value;
+    state.priceMax = priceMaxEl.value.trim();
+    state.sortBy = sortEl.value;
+    state.page = 1;
+    render();
+  });
+
+  clearBtn.addEventListener('click', function(){
+    qEl.value = '';
+    catEl.value = '';
+    bedsEl.value = '';
+    priceMaxEl.value = '';
+    sortEl.value = 'relevance';
+    perPageEl.value = 6;
+    state = { query:'', category:'', bedsMin:'', priceMax:'', sortBy:'relevance', page:1, perPage:6 };
+    render();
+  });
+
+  perPageEl.addEventListener('change', function(){ state.page = 1; render(); });
+  qEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') { applyBtn.click(); } });
+
+  // initial render on DOM ready (also waits for wishlist init)
+  function init() { state.page = 1; render(); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+})();
+</script>
+
+</body>
+</html>
+
